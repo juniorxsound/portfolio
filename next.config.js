@@ -9,7 +9,10 @@ const nextConfig = {
     agentUpgrade: 'security',
   },
   images: {
-    remotePatterns: [new URL('https://orfleisher.com/**')],
+    remotePatterns: [
+      new URL('https://orfleisher.com/**'),
+      new URL('https://static01.nyt.com/images/**'),
+    ],
   },
   webpack: (config) => {
     config.resolve.alias = {

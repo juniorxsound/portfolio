@@ -7,6 +7,7 @@ import { FilteredProjects } from '@/components/filtered-projects'
 import { Container } from '@/components/container'
 import { Metadata } from 'next'
 import { getProjects } from '@/lib/content'
+import { PORTFOLIO_HERO_VIDEO_SOURCES } from '@/lib/constants'
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -51,20 +52,7 @@ export default async function ProjectsPage() {
         title="Projects"
         height="sm"
         background="accent"
-        videoSources={[
-          {
-            src: '/videos/hero/placeholder-720p.webm',
-            type: 'video/webm',
-          },
-          {
-            src: '/videos/hero/placeholder-720p.mp4',
-            type: 'video/mp4',
-          },
-          {
-            src: '/videos/hero/placeholder-720p-av1.mp4',
-            type: 'video/mp4; codecs=av01',
-          },
-        ]}
+        videoSources={PORTFOLIO_HERO_VIDEO_SOURCES}
         className="text-balance"
       />
       <Container className="space-y-8">

@@ -44,7 +44,7 @@ export function MoreProjects({ project, projects }: MoreProjectsProps) {
         {relatedProjects.map((relatedProject, index) => (
           <ProjectCard
             key={relatedProject.frontmatter.path || relatedProject.filePath}
-            project={relatedProject}
+            project={relatedProject.frontmatter}
             className={index === 2 ? 'hidden md:block' : undefined}
           />
         ))}

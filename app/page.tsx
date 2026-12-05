@@ -8,6 +8,7 @@ import { FeaturedWriting } from '@/components/featured-writing'
 import { CompanyLogos } from '@/components/company-logos'
 import { Container } from '@/components/container'
 import { getFeaturedWriting, getProjects } from '@/lib/content'
+import { PORTFOLIO_HERO_VIDEO_SOURCES } from '@/lib/constants'
 
 export async function generateMetadata() {
   return {
@@ -51,20 +52,7 @@ export default async function HomePage() {
           title="An engineer building at the intersection of computer graphics and data visualization."
           height="xl"
           background="accent"
-          videoSources={[
-            {
-              src: '/videos/hero/placeholder-720p.webm',
-              type: 'video/webm',
-            },
-            {
-              src: '/videos/hero/placeholder-720p.mp4',
-              type: 'video/mp4',
-            },
-            {
-              src: '/videos/hero/placeholder-720p-av1.mp4',
-              type: 'video/mp4; codecs=av01',
-            },
-          ]}
+          videoSources={PORTFOLIO_HERO_VIDEO_SOURCES}
           className="text-balance"
         >
           <div className="flex flex-row gap-2">

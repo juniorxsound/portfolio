@@ -5,6 +5,7 @@ import { Project } from '@/types'
 import { useProjectFilters } from '@/hooks/use-project-filters'
 import { HorizontalFilters } from './horizontal-filters'
 import { ProjectCard } from './project-card'
+import { ProjectGrid } from './project-grid'
 
 interface FilteredProjectsProps {
   projects: Project[]
@@ -31,15 +32,15 @@ export function FilteredProjects({ projects }: FilteredProjectsProps) {
 
       {/* Projects Grid */}
       {filteredProjects.length > 0 ? (
-        <div className="portfolio-mosaic-grid grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ProjectGrid>
           {filteredProjects.map((project) => (
             <ProjectCard
               key={project.frontmatter.path || 'unknown'}
-              project={project}
+              project={project.frontmatter}
               className="col-span-1"
             />
           ))}
-        </div>
+        </ProjectGrid>
       ) : (
         <div className="text-center py-12">
           <h3 className="text-lg font-medium text-muted-foreground mb-2">
